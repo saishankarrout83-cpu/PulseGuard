@@ -1,0 +1,17 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Packaging & build artifacts
+node_modules/
+web-ext-artifacts/
+*.zip
+*.xpi
+*.crx
+*.pem
+
+# Temporary snapshots
+pulseguard-snapshot-*.json

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PulseGuard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <div>
+          <h1>PulseGuard</h1>
+          <p class="subtitle" id="statusReason">Loading…</p>
+        </div>
+      </div>
+      <span class="pill" id="effectivePill">AUTO</span>
+    </header>
+
+    <section class="card">
+      <div class="label-row">
+        <span>Global mode</span>
+        <span id="batteryText" class="muted"></span>
+      </div>
+      <div class="segmented" role="group" aria-label="Power mode">
+        <button data-mode="off">Off</button>
+        <button data-mode="balanced">Balanced</button>
+        <button data-mode="eco">Eco</button>
+        <button data-mode="auto">Auto</button>
+      </div>
+    </section>
+
+    <section class="card site-card">
+      <div>
+        <div class="site-host" id="siteHost">Current tab</div>
+        <div class="muted" id="siteSub">Active on this site</div>
+      </div>
+      <button id="toggleSiteBtn" class="toggle-btn" disabled>Pause</button>
+    </section>
+
+    <section class="card">
+      <div class="label-row">
+        <span>Live Runtime Metrics</span>
+        <span class="muted">This tab</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-val" id="mSmooth">—</div>
+          <div class="metric-lbl">Smooth Scroll</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" id="mLongTasks">0</div>
+          <div class="metric-lbl">Stalls (&gt;50ms)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" id="mThrottled">0</div>
+          <div class="metric-lbl">rAF / Timers Cut</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" id="mSaved">0</div>
+          <div class="metric-lbl">Bloat Paused</div>
+        </div>
+      </div>
+      <div class="detail-row muted" id="detailLine">
+        Blocking: 0 ms · CLS: 0.000 · Videos: 0 · Embeds: 0
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="label-row">
+        <span>Protections</span>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" data-feat="scrollBoost" /> Scroll relief</label>
+        <label><input type="checkbox" data-feat="mediaFreeze" /> Freeze videos</label>
+        <label><input type="checkbox" data-feat="facades" /> Embed facades</label>
+        <label><input type="checkbox" data-feat="timerTamer" /> Timer tamer</label>
+        <label><input type="checkbox" data-feat="deferSections" /> Defer sections</label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="exportBtn" class="ghost-btn">Export JSON Snapshot</button>
+      <span id="exportMsg" class="muted"></span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
